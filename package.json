@@ -1,0 +1,29 @@
+{
+  "name": "electron-app-monorepo",
+  "version": "1.0.0",
+  "description": "Electron desktop application with AI generation and build orchestration",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build && npm run dev --workspace=packages/main",
+    "build": "tsc --build && cp packages/renderer/src/index.html packages/renderer/dist/",
+    "start": "npm run start --workspace=packages/main",
+    "package": "npm run build && npm run package --workspace=packages/main",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "type-check": "tsc --build --dry",
+    "clean": "tsc --build --clean && rm -rf packages/*/dist"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.13.2",
+    "@typescript-eslint/parser": "^6.13.2",
+    "eslint": "^8.55.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

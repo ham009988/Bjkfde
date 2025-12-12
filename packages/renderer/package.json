@@ -1,0 +1,17 @@
+{
+  "name": "@electron-app/renderer",
+  "version": "1.0.0",
+  "description": "Electron renderer process (UI)",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc && cp src/index.html dist/",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@electron-app/shared": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3"
+  }
+}
